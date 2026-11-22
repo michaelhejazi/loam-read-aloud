@@ -1,7 +1,7 @@
 ---
 id: read-aloud
 name: Read aloud
-version: 1.2.1
+version: 1.2.2
 author: Michael Hejazi
 api: 0
 kind: [extension]
@@ -11,7 +11,7 @@ screenshots:
   - {src: assets/shots/read-aloud-playing.webp, src_dark: assets/shots/read-aloud-playing-dark.webp, caption: "It plays under the reply, and keeps going while you move around."}
   - {src: assets/shots/read-aloud-voice.webp, src_dark: assets/shots/read-aloud-voice-dark.webp, caption: "Choose a Google voice and hear its sample."}
   - {src: assets/shots/read-aloud-guide.webp, src_dark: assets/shots/read-aloud-guide-dark.webp, caption: "Add one shared Gemini key in Settings."}
-icon: assets/icon.svg
+icon: assets/icon.webp
 places: [message.footer.action, files.viewer, app.overlay, settings.section, agent.profile]
 agent_settings: [{"id":"voice","label":"Voice","choices":[{"id":"Zephyr","label":"Zephyr · Female"},{"id":"Puck","label":"Puck · Male"},{"id":"Charon","label":"Charon · Male"},{"id":"Kore","label":"Kore · Female"},{"id":"Fenrir","label":"Fenrir · Male"},{"id":"Leda","label":"Leda · Female"},{"id":"Orus","label":"Orus · Male"},{"id":"Aoede","label":"Aoede · Female"},{"id":"Callirrhoe","label":"Callirrhoe · Female"},{"id":"Autonoe","label":"Autonoe · Female"},{"id":"Enceladus","label":"Enceladus · Male"},{"id":"Iapetus","label":"Iapetus · Male"},{"id":"Umbriel","label":"Umbriel · Male"},{"id":"Algieba","label":"Algieba · Male"},{"id":"Despina","label":"Despina · Female"},{"id":"Erinome","label":"Erinome · Female"},{"id":"Algenib","label":"Algenib · Male"},{"id":"Rasalgethi","label":"Rasalgethi · Male"},{"id":"Laomedeia","label":"Laomedeia · Female"},{"id":"Achernar","label":"Achernar · Female"},{"id":"Alnilam","label":"Alnilam · Male"},{"id":"Schedar","label":"Schedar · Male"},{"id":"Gacrux","label":"Gacrux · Female"},{"id":"Pulcherrima","label":"Pulcherrima · Female"},{"id":"Achird","label":"Achird · Male"},{"id":"Zubenelgenubi","label":"Zubenelgenubi · Male"},{"id":"Vindemiatrix","label":"Vindemiatrix · Female"},{"id":"Sadachbia","label":"Sadachbia · Male"},{"id":"Sadaltager","label":"Sadaltager · Male"},{"id":"Sulafat","label":"Sulafat · Female"}],"default":"Charon"}]
 keys:
