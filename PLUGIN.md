@@ -1,7 +1,7 @@
 ---
 id: read-aloud
 name: Read aloud
-version: 1.2.2
+version: 1.2.3
 author: Michael Hejazi
 api: 0
 kind: [extension]
