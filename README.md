@@ -75,7 +75,7 @@ is instant. Agent voices are on each agent's profile.
 In Settings › Plugins, with its link:
 
 ```
-https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.2
+https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.3
 ```
 
 ### For builders
