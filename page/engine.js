@@ -1,6 +1,9 @@
 
 // This plugin's own server, through Loam's plugin gateway (server/app.js).
 const SERVER = '/x/read-aloud/'
+// How the page learns an agent's profile voice (main.js sets it).
+let agentVoiceOf = async () => null
+export function setAgentVoice(lookup) { agentVoiceOf = lookup }
 // Mounted once. Cross-module state and operations are explicit host services.
 import { BrowserAudio } from './browser-audio.js'
 import { openAIVoices } from './openai-voices.js'
@@ -282,7 +285,7 @@ async function lookupTake(t) {
   let res
   let body = null
   try {
-    res = await fetch(`${SERVER}speech/lookup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(speechBody(t)) })
+    res = await fetch(`${SERVER}speech/lookup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(await requestBody(t)) })
     body = await res.json().catch(() => null)
   } catch {
     t.looking = false
@@ -306,6 +309,18 @@ async function lookupTake(t) {
     if (t.phase === 'ready' && !(t.started && t.audio && !t.audio.ended)) forgetTake(t)
   }
   host.schedule()
+}
+
+// An agent's own voice, chosen on its profile, wins over the list and over
+// what the page sent; the page asks Loam for it (main.js sets the lookup), so
+// the server never needs Loam's own credentials. Files keeps its own voice.
+async function requestBody(t) {
+  const body = speechBody(t)
+  if (body.source !== 'document' && typeof body.agent === 'string') {
+    const voice = await agentVoiceOf(body.agent).catch(() => null)
+    if (typeof voice === 'string') body.voice = voice
+  }
+  return body
 }
 
 function speechBody(t) {
@@ -840,7 +855,7 @@ async function requestSpeech(t, { play = false } = {}) {
   let res
   let body = null
   try {
-    res = await fetch(`${SERVER}speech`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(speechBody(t)) })
+    res = await fetch(`${SERVER}speech`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(await requestBody(t)) })
     body = await res.json().catch(() => null)
   } catch {
     if (takeAlive(t)) failSpeech(t, 'The request for speech did not reach this app’s server.')
@@ -887,7 +902,7 @@ async function regenerateSpeech(t) {
     }
   }
   try {
-    const res = await fetch(`${SERVER}speech`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...speechBody(t), force: true }) })
+    const res = await fetch(`${SERVER}speech`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...(await requestBody(t)), force: true }) })
     accept(res.status, await res.json().catch(() => null))
   } catch { if (takeAlive(t)) fail('The request did not reach the server.') }
 }
