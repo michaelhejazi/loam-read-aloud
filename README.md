@@ -89,7 +89,7 @@ while the plugin is on and reaches at `/x/read-aloud/`: it makes the speech,
 keeps the audio for a while in the plugin's private folder, and holds the
 key; the page holds none. Each agent's voice is the one chosen on its
 profile, else the `voices` setting (`agent=Voice:character;…`, under
-Advanced). `samples/` holds the voice samples the profile plays, one short
+Advanced). `assets/samples/` holds the voice samples the profile plays, one short
 take per voice. Needs Loam 0.2.3 or later. Loam's own repository runs this
 plugin's tests against its copy in `plugins/_listed/read-aloud/`. The
 pictures are from Loam's demo world (`app/tools/capture-plugin-shots.mjs`;
