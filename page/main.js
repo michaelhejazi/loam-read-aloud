@@ -1,6 +1,6 @@
 import { speechGuide } from './guide.js'
 import { openAIVoices } from './openai-voices.js'
-import { mount } from './engine.js'
+import { mount, setAgentVoice } from './engine.js'
 import * as speech from './speech.js'
 import * as documentSpeech from './document-speech.js'
 import { createPreferences } from './settings.js'
@@ -14,6 +14,10 @@ export function activate(loam) {
   Object.defineProperty(local, 'rec', { get: () => ['draft', 'editor', 'file'].map(target => loam.ui.host.fieldActivity(target)).find(state => state?.phase === 'recording') })
   const context = loam.ui.extension({ state: local, store, helpers: { ...speech, ...documentSpeech, guide, speechClock: speech.clock } })
   const host = context.host, service = context.attach(mount(host))
+  setAgentVoice(async agent => {
+    const settings = await loam.data.agentSettings.get('read-aloud', agent)
+    return settings?.on && typeof settings.stored?.voice === 'string' ? settings.stored.voice : null
+  })
   let disposed = false
   // Recheck on key changes and visibility. A browser voice needs no encoder.
   let revision = 0

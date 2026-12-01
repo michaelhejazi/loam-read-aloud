@@ -14,8 +14,6 @@ export function readConfig(env = process.env) {
     // Tests point synthesis at a loopback provider with this.
     geminiUrl: (env.GEMINI_API_URL ?? 'https://generativelanguage.googleapis.com').trim().replace(/\/+$/, ''),
     logLevel: (env.LOG_LEVEL ?? '').trim().toLowerCase() || 'info',
-    brokerUrl: (env.LOAM_BROKER_URL ?? '').trim().replace(/\/+$/, ''),
-    brokerTokenFile: (env.LOAM_BROKER_TOKEN_FILE ?? '').trim(),
     keysFile: (env.LOAM_PLUGIN_KEYS ?? '').trim() || (privateDir ? path.join(privateDir, 'keys.env') : ''),
     settingsFile: (env.LOAM_PLUGIN_SETTINGS_DIR ?? '').trim() ? path.join(env.LOAM_PLUGIN_SETTINGS_DIR.trim(), 'values.json') : '',
     pluginId: (env.LOAM_PLUGIN_ID ?? '').trim() || 'read-aloud',

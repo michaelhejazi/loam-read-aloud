@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 import { readConfig } from './config.js'
 import { speechProviders } from './providers.js'
-import { createReadAloudServer, agentVoiceFrom } from './app.js'
+import { createReadAloudServer } from './app.js'
 import { createLog } from './http.js'
 
 const config = readConfig()
@@ -33,10 +33,9 @@ function voicesNow() {
 }
 config.speech.voicesNow = voicesNow
 
-const agentVoice = agentVoiceFrom(config)
 
 const speech = speechProviders(config, { log })
-const { server } = createReadAloudServer({ config, speech, log, agentVoice })
+const { server } = createReadAloudServer({ config, speech, log })
 Promise.all([speech.start(), speech.chooseModel()])
   .catch((err) => log.error({ event: 'speech-config', message: String(err?.message ?? err) }))
 server.listen(config.port, '127.0.0.1', () => log.info({ event: 'listening', port: server.address().port }))
