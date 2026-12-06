@@ -7,6 +7,7 @@ export function setAgentVoice(lookup) { agentVoiceOf = lookup }
 // Mounted once. Cross-module state and operations are explicit host services.
 import { BrowserAudio } from './browser-audio.js'
 import { openAIVoices } from './openai-voices.js'
+import { isListenable } from './speakable.js'
 export function mount(host) {
 const { agentLook, onNode, h, icon, kept, wave, morph, authExpired, fetch, DOCUMENT_STYLE, documentWords, documentStops, VOICE_SAMPLE, fileNameOf, takeLine, barWho, rateLabel, speechClock, nextRate, menuSurface, markdown } = host
 
@@ -143,10 +144,12 @@ function takeState(t) {
 
 
 
-// The modes this device's thresholds offer on a set.
+// Listen is offered on every reply with words to read (or a table/diagram the
+// server can describe); Brief keeps its length threshold.
 function setModes(set) {
-  const out = []
-  if (set.words >= host.state.speech.listenFrom) out.push('verbatim')
+  const describe = host.state.provider !== 'browser' && host.store?.readAloud?.describeTablesAndDiagrams !== false
+  if (!isListenable(set.text, { describe })) return []
+  const out = ['verbatim']
   if (host.state.provider !== 'browser' && set.words >= host.state.speech.briefFrom) out.push('brief')
   return out
 }
@@ -1428,7 +1431,7 @@ function settingsReadAloud({ back = true } = {}) {
   return [
     host.guide?.settings(host.state.provider),
     back ? host.settingsBack('Settings', 'root') : null,
-    back ? host.settingsHead('Read aloud', 'The reading voice for this device.') : h('p', { class: 'note', text: 'Reading preferences for this device. Agent voices are in each agent’s profile.' }),
+    back ? host.settingsHead('Read aloud', 'The reading voice for this device.') : h('p', { class: 'note', text: 'Reading preferences for this device. Pick each agent’s voice on its profile, or ask your agent to customize its style — like an accent, tone, or pace.' }),
     host.state.provider === 'browser' ? h('p', { class: 'note', text: 'Listen reads with your browser’s voice. Tables and diagrams are skipped. A server key enables Brief.' }) : h('div', { class: 'rows' }, h('div', { class: 'setrow' },
       h('div', { class: 'setrow-who' }, h('div', { class: 'setrow-title', id: 'read-aloud-describe-label', text: 'Describe tables and diagrams' }),
         h('div', { class: 'setrow-sub', id: 'read-aloud-describe-hint', text: 'Instead of skipping them, Full gives a sentence or two on what they show.' })),
