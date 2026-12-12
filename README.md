@@ -80,7 +80,7 @@ tone, or pace).
 In Settings › Plugins, with its link:
 
 ```
-https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.6
+https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.7
 ```
 
 ### For builders
